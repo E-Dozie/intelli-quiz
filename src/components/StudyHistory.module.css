@@ -1,0 +1,71 @@
+.historyContainer {
+  margin-top: 1rem;
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.historyTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--primary-500);
+}
+
+.noHistory {
+  color: var(--text-color-secondary);
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.historyList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.historyItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.historyItem:last-child {
+  border-bottom: none;
+}
+
+.historyItem:hover {
+  background-color: var(--body-bg);
+}
+
+.topic {
+  font-weight: 600;
+  color: var(--topic-color);
+}
+
+.date {
+  font-size: 0.9rem;
+  color: var(--text-color-secondary);
+}
+
+.showMoreButton {
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 1rem;
+  background-color: var(--secondary-500);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.showMoreButton:hover {
+  background-color: var(--secondary-600);
+}

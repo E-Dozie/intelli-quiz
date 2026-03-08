@@ -1,0 +1,5 @@
+{
+  "name": "IntelliQuiz AI",
+  "description": "An intelligent quiz platform that generates personalized quizzes on any topic using AI. It provides detailed explanations, cites learning sources, and tracks your performance to help you master new subjects.",
+  "requestFramePermissions": []
+}

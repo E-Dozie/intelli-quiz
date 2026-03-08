@@ -1,0 +1,35 @@
+.starButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.starButton span {
+  color: white; /* Set default color to white for outline */
+}
+
+.starButton:hover span {
+  color: #DAA520; /* Goldenrod for hover */
+}
+
+.starButton span.starred {
+  color: #FFD700; /* gold */
+  font-variation-settings:
+    'FILL' 1,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 48;
+}
+
+.starButton span.unstarred {
+  color: white;
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 200, /* Thinner weight */
+    'GRAD' 0,
+    'opsz' 48;
+}

@@ -1,0 +1,160 @@
+## Project: AI-Powered Quiz and JAMB Practice Application
+
+### 1. Project Overview
+
+You are tasked with building a modern, responsive, and feature-rich quiz application using React, TypeScript, and Firebase. The application will serve two primary purposes:
+
+1.  **AI-Powered Quizzes:** Allow users to generate quizzes on any topic using the Google Gemini AI.
+2.  **JAMB Practice:** Provide a platform for students to practice for the Nigerian JAMB exams using a predefined set of questions.
+
+The application should have a clean, intuitive user interface with support for both light and dark themes. It should also include features for tracking user performance, saving study materials, and personalizing the learning experience.
+
+### 2. Tech Stack
+
+*   **Frontend:** React 19 with TypeScript
+*   **Build Tool:** Vite
+*   **Styling:** Tailwind CSS with CSS Variables for theming
+*   **Routing:** React Router v6
+*   **State Management:** React Context API and hooks
+*   **Backend & Database:** Firebase (Authentication, Firestore)
+*   **AI:** Google Gemini API
+*   **Linting:** ESLint
+*   **Animations:** `motion/react`
+*   **Charts:** `recharts`
+*   **Markdown & LaTeX:** `react-markdown`, `rehype-katex`, `remark-gfm`, `remark-math`
+
+### 3. Project Setup
+
+1.  **Initialize Project:** Use Vite to create a new React project with the TypeScript template.
+2.  **Install Dependencies:**
+    *   **`dependencies`**: `react`, `react-dom`, `react-router-dom`, `firebase`, `@google/genai`, `recharts`, `motion`, `react-markdown`, `rehype-katex`, `remark-gfm`, `remark-math`, `katex`
+    *   **`devDependencies`**: `@vitejs/plugin-react`, `typescript`, `eslint`, `@typescript-eslint/parser`, `@typescript-eslint/eslint-plugin`, `tailwindcss`, `autoprefixer`, `postcss`
+3.  **Configure Tailwind CSS:**
+    *   Initialize Tailwind CSS: `npx tailwindcss init -p`
+    *   Configure `tailwind.config.js` to scan all `src` files.
+    *   Create a `src/index.css` file and import the Tailwind directives.
+    *   Create a `src/theme.css` file to define CSS variables for theming (light and dark modes).
+4.  **Configure Vite:**
+    *   Set up a proxy in `vite.config.ts` to forward `/api` requests to the Gemini API endpoint (`https://generativelanguage.googleapis.com`).
+    *   Define environment variables for your Firebase and Gemini API keys.
+    *   Set up a path alias `@` to point to the `src` directory.
+5.  **Configure TypeScript:**
+    *   Ensure `tsconfig.json` is set up for a React project, including `"jsx": "react-jsx"`.
+    *   Add the `@` path alias to `compilerOptions.paths`.
+
+### 4. Firebase Setup
+
+1.  **Create Firebase Project:** Create a new project in the Firebase console.
+2.  **Enable Services:** Enable Firebase Authentication (with Google provider) and Firestore.
+3.  **Firestore Rules:** Set up Firestore security rules to allow authenticated users to read and write their own data.
+4.  **JAMB Questions:** Create a `subjects` collection in Firestore. For each subject, create a document with the subject name (e.g., "mathematics") and a subcollection named `questions`. Each document in the `questions` subcollection should represent a single JAMB question with fields like `questionText`, `options` (as a map), `answer` (the correct option key), `explanation`, and `topic`.
+5.  **Service Account:** You will need a service account to run scripts for bulk-uploading questions.
+
+### 5. File Structure
+
+Organize your project with the following structure:
+
+```
+/src
+|-- /components
+|   |-- /common         # Reusable components (Button, Card, Loader, etc.)
+|   |-- AuthContext.tsx
+|   |-- AuthForm.tsx
+|   |-- Dashboard.tsx
+|   |-- JambSetupPage.tsx
+|   |-- Layout.tsx
+|   |-- PerformanceDashboard.tsx
+|   |-- QuizInProgress.tsx
+|   |-- QuizResult.tsx
+|   |-- QuizSetup.tsx
+|   |-- Root.tsx
+|   |-- ...
+|-- /data               # Static data (e.g., subject lists)
+|-- /hooks              # Custom hooks
+|-- /services
+|   |-- aiService.ts
+|   |-- firebase.ts
+|-- /types              # TypeScript type definitions
+|-- App.tsx
+|-- index.css
+|-- index.tsx
+|-- theme.css
+```
+
+### 6. Component Breakdown
+
+*   **`App.tsx`**: Sets up the main router using `react-router-dom`. Wraps the application in `AuthProvider` and `ThemeProvider`.
+*   **`Root.tsx`**: The main application component. It handles user authentication, manages global state (quiz settings, history, etc.), and provides context to child routes.
+*   **`Layout.tsx`**: A simple layout component that renders child routes.
+*   **`Dashboard.tsx`**: The main dashboard, displaying ongoing quizzes, quiz history, and performance stats.
+*   **`AuthForm.tsx`**: A form for user login and registration.
+*   **`QuizSetup.tsx`**: A form for users to configure and start an AI-generated quiz.
+*   **`JambSetupPage.tsx`**: A page for users to select a subject, topics, and number of questions for a JAMB practice quiz.
+*   **`QuizInProgress.tsx`**: The main quiz-taking interface. It displays questions, handles user input, and manages quiz state.
+*   **`QuizResult.tsx`**: Displays the results of a completed quiz with detailed feedback.
+*   **`PerformanceDashboard.tsx`**: Shows charts and stats about the user's performance over time.
+*   **`StarredQuestionsPage.tsx`**: Displays all the questions the user has starred.
+*   **`StudyGuide.tsx`**: Allows users to generate and view study guides on specific topics.
+
+### 7. Services Breakdown
+
+*   **`aiService.ts`**:
+    *   `generateQuiz(topic, difficulty, numQuestions)`: Generates a quiz using the Gemini API.
+    *   `analyzeAnswer(question, userAnswer)`: Provides an AI-powered analysis of a user's answer.
+    *   `getConceptExplanation(question)`: Explains the core concepts of a question.
+    *   `generateSimilarQuestion(question)`: Creates a new question testing the same concept.
+    *   ...and other functions for interacting with the Gemini API.
+*   **`firebase.ts`**:
+    *   `initializeApp`, `getAuth`, `getFirestore`.
+    *   `fetchJambQuestions(subject, numQuestions, topics)`: Fetches JAMB questions from Firestore.
+    *   `saveQuizSession(userId, result)`: Saves a completed quiz session.
+    *   `getQuizSessions(userId)`: Retrieves a user's quiz history.
+    *   `toggleStarredQuestion(userId, question, isStarred)`: Stars or un-stars a question.
+    *   ...and other functions for Firebase interactions.
+
+### 8. Styling and Theming
+
+*   Use Tailwind CSS for all styling.
+*   Define CSS variables in `theme.css` for colors, fonts, and other themeable properties.
+*   Create separate color schemes for light and dark themes.
+*   Use a `ThemeContext` and a `useTheme` hook to allow users to switch between themes. The theme switcher should toggle a class on the `body` element to apply the corresponding theme.
+
+### 9. Core Features Implementation
+
+1.  **Authentication:**
+    *   Implement email/password and Google sign-in using Firebase Authentication.
+    *   Use an `AuthContext` to provide the current user's state throughout the application.
+    *   Protect routes that require authentication.
+2.  **AI Quiz Generation:**
+    *   Create the `QuizSetup` form to collect user preferences.
+    *   In `aiService.ts`, create a `generateQuiz` function that sends a formatted prompt to the Gemini API.
+    *   The prompt should request a JSON response with a specific structure for the questions.
+    *   Parse the AI's response and display the quiz in the `QuizInProgress` component.
+3.  **JAMB Practice:**
+    *   Create the `JambSetupPage` to allow users to select a subject and topics.
+    *   In `firebase.ts`, create a `fetchJambQuestions` function to retrieve questions from Firestore based on the user's selection.
+    *   Display the fetched questions in the `QuizInProgress` component.
+4.  **Quiz Taking:**
+    *   In `QuizInProgress`, manage the current question index, user answers, and timer.
+    *   When a user answers a question, validate it and provide immediate feedback.
+    *   Allow users to save their progress and exit a quiz.
+5.  **Results and Performance:**
+    *   When a quiz is finished, calculate the score and display the results in `QuizResult`.
+    *   Provide a detailed breakdown of each question, including explanations.
+    *   Save the quiz result to Firestore.
+    *   In `PerformanceDashboard`, use `recharts` to visualize the user's performance over time.
+6.  **Starring and Study Guides:**
+    *   Allow users to star questions during a quiz or from the results page.
+    *   Save starred questions to a `starredQuestions` subcollection in the user's document in Firestore.
+    *   Create a `StudyGuide` component that uses the `aiService` to generate a study guide for a given topic.
+
+### 10. Data Management
+
+*   **Users:** Store user information in Firebase Authentication. Create a corresponding user document in Firestore to store additional data like performance history and preferences.
+*   **Quizzes:**
+    *   **AI Quizzes:** These are generated on the fly and don't need to be stored in the database unless you want to cache them.
+    *   **JAMB Quizzes:** Store these in a `subjects` collection in Firestore, as described in the Firebase Setup section.
+*   **Quiz Results:** Store each completed quiz result as a document in a `quizHistory` subcollection under the user's document.
+*   **Starred Items:** Store starred questions, subjects, and topics in separate subcollections under the user's document.
+
+By following these detailed instructions, you should be able to recreate this powerful and engaging quiz application. Good luck!

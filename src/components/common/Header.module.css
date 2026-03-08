@@ -1,0 +1,32 @@
+.streakDisplay {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem; /* 4px */
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background-color: var(--background-dark);
+  border: 1px solid var(--border-color);
+}
+
+.streakIcon {
+  color: #f97316; /* orange-500 */
+  font-size: 1.5rem; /* 24px */
+  animation: pulse-flame 2s infinite;
+}
+
+.streakCount {
+  font-size: 1rem; /* 16px */
+  font-weight: 700;
+  color: var(--accent-500);
+}
+
+@keyframes pulse-flame {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.9;
+  }
+}

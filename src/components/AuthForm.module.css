@@ -1,0 +1,182 @@
+.authContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 8rem; /* Default padding for larger screens */
+}
+
+@media (max-width: 768px) {
+  .authContainer {
+    padding-top: 4rem; /* Smaller padding for mobile screens */
+  }
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-dark);
+  margin-bottom: 2rem;
+}
+
+.link {
+  color: var(--primary-500);
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.form {
+  width: 100%;
+}
+
+.inputGroup {
+  margin-bottom: 1.5rem;
+}
+
+.formInput {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--background-light);
+  color: var(--text-light);
+  border-radius: 0.5rem;
+  transition: border-color 0.2s;
+}
+
+.formInput:focus {
+  outline: none;
+  border-color: var(--primary-500);
+}
+
+.formInputFirst {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom: 0;
+}
+
+.formInputLast {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.submitButton {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  background-color: var(--primary-500);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.submitButton:hover {
+  background-color: var(--primary-600);
+}
+
+.submitButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.divider {
+  margin: 2rem 0;
+  position: relative;
+}
+
+.dividerLine {
+  border-top: 1px solid var(--border-color);
+}
+
+.dividerTextContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--card-background);
+  padding: 0 1rem;
+}
+
+.dividerText {
+  color: var(--text-dark);
+  font-size: 0.875rem;
+}
+
+.socialLogins {
+  display: flex;
+  justify-content: center;
+}
+
+.socialButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background-color: var(--background-light);
+  color: var(--text-light);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.socialButton:hover {
+  background-color: var(--background-ligh);
+}
+
+[data-theme="dark"] {
+  --card-bg-auth: #1a2c22;
+}
+
+.authCard {
+  background-color: var(--card-bg-auth);
+}
+
+.socialButton svg {
+  margin-right: 0.5rem;
+}
+
+[data-theme="dark"] .formInput {
+  background-color: var(--background-dark);
+  border-color: var(--background-ligh);
+}
+
+[data-theme="dark"] .formInput:focus {
+  background-color: #111827; /* A slightly different dark shade for focus */
+  border-color: var(--primary-400);
+}
+
+[data-theme="dark"] .socialButton {
+  background-color: var(--background-dark);
+  border-color: var(--background-ligh);
+}
+
+[data-theme="dark"] .socialButton:hover {
+  background-color: #111827;
+}
+
+[data-theme="dark"] .dividerTextContainer {
+  background-color: var(--background-ligh);
+}

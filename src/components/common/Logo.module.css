@@ -1,0 +1,24 @@
+.logoContainer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* gap-2 */
+    cursor: pointer;
+}
+
+.logoSvg {
+    height: 1.5rem; /* h-6 */
+    width: 1.5rem; /* w-6 */
+    color: var(--primary-500, #38e07b); /* text-primary */
+}
+
+.logoTitle {
+    font-size: 1.25rem; /* text-xl */
+    font-weight: 700; /* font-bold */
+    color: var(--text-light, #E0E0E0);
+}
+
+@media (max-width: 640px) {
+    .logoTitle {
+        font-size: 1rem; /* text-base */
+    }
+}

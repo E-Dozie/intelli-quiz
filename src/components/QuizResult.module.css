@@ -1,0 +1,405 @@
+.quizResult {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+.header {
+  text-align: center;
+}
+
+.title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-light);
+}
+
+.scoreText {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  color: var(--text-dark);
+}
+
+.scorePercentage {
+  font-weight: 700;
+  color: #38e07b; /* primary-color from the HTML */
+}
+
+.sectionCard {
+  border-radius: 0.75rem;
+  border: 1px solid #264532;
+  /* background-color: #1a2c22; */
+  background-color: var(--primary-920);
+  padding: 1.5rem;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 1rem;
+}
+
+.answerItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.answerContent {
+  flex-grow: 1;
+  width: 0;
+}
+
+.answerIcon {
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+}
+
+.answerIconCorrect {
+  background-color: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+}
+
+.answerIconIncorrect {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+/* The Lightbulb Button */
+.hintButton {
+  background: none;
+  border: none;
+  color: #fbbf24; /* Amber color */
+  cursor: pointer;
+  padding: 0.2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.hintButton:hover {
+  background-color: rgba(251, 191, 36, 0.1);
+  transform: scale(1.1);
+}
+
+.hintButtonActive {
+  color: #f59e0b;
+  background-color: rgba(251, 191, 36, 0.15);
+}
+
+/* The Hint Box Container */
+.hintContainer {
+  margin: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  animation: slideDown 0.3s ease-out;
+}
+
+.hintBox {
+  background-color: rgba(251, 191, 36, 0.1); /* Subtle yellow background */
+  border-left: 3px solid #fbbf24;
+  padding: 1rem;
+  border-radius: 0.5rem;
+}
+
+.hintLabel {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #fbbf24;
+  margin-bottom: 0.25rem;
+}
+
+.hintText {
+  color: var(--text-light);
+  font-size: 1rem;
+}
+
+/* The 'Need more help?' button */
+.revealNextHintBtn {
+  background: none;
+  border: 1px solid #fbbf24;
+  color: #fbbf24;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  margin-top: 0.8rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.revealNextHintBtn:hover {
+  background-color: #fbbf24;
+  color: #000;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.questionText {
+  font-weight: 400;
+  color: var(--text-light);
+  font-size: 1rem; /* Reduced font size */
+  flex-grow: 1; /* Allow question text to take available space */
+}
+
+.questionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.yourAnswer {
+  font-size: 0.875rem;
+  color: var(--text-dark);
+}
+
+.yourAnswerCorrect {
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.yourAnswerIncorrect {
+  font-weight: 600;
+  color: #ef4444;
+  text-decoration: line-through;
+}
+
+.correctAnswer {
+  font-size: 0.875rem;
+  color: var(--text-dark);
+}
+
+.correctAnswerText {
+  font-weight: 600;
+  color: #22c55e;
+}
+
+.diveDeeperButton {
+  margin-top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 1.5rem;
+  /* background-color: var(--primary-500); */
+  color: var(--text-light);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.diveDeeperButton:hover {
+  background-color: var(--primary-900);
+  transform: translateY(-1px);
+}
+
+.diveDeeperButton .material-symbols-outlined {
+  font-size: 1.2rem;
+  color: var(--background-dark);
+}
+
+.diveDeeperOptionButton {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  margin-top: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  background-color: var(--background-dark);
+  color: var(--text-light);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.diveDeeperOptionButton:hover {
+  background-color: var(--primary-900);
+  border-color: var(--primary-500);
+}
+
+
+
+.explanationSection {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid #264532;
+  background-color: #1a2c22;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.explanationTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.explanationText {
+  margin-top: 1rem;
+  color: var(--text-light);
+}
+
+.learningSource {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.learningSource:hover {
+  background-color: #264532;
+}
+
+.learningSourceIcon {
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-dark);
+}
+
+.learningSourceText {
+  font-weight: 500;
+  color: var(--text-light);
+}
+
+.learningSourceSubText {
+  font-size: 0.875rem;
+  color: var(--text-dark);
+  word-break: break-all;
+}
+
+.backButton, .tryAgainButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  height: 3.5rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  background-color: #38e07b;
+  color: #122118;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.backButton:hover, .tryAgainButton:hover {
+  background-color: #4aff91;
+}
+
+.tryAgainButton {
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .quizResult {
+    padding: 1.5rem 1rem;
+    gap: 2rem;
+  }
+
+  .title {
+    font-size: 1.875rem;
+  }
+
+  .scoreText {
+    font-size: 1rem;
+  }
+
+  .sectionCard {
+    padding: 1rem;
+  }
+
+  .sectionTitle, .explanationTitle {
+    font-size: 1.25rem;
+  }
+
+  .backButton, .tryAgainButton {
+    width: 100%;
+    height: 3rem;
+    font-size: 1rem;
+    }
+  }
+  
+  .expandableHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+  
+  .expandIcon {
+    transition: transform 0.3s ease-in-out;
+  }
+
+.diveDeeperOptionsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.diveDeeperContentContainer {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background-color: var(--background-dark);
+  border: 1px solid var(--border-color);
+}
+
+.loadingSpinner {
+  border: 4px solid var(--border-color);
+  border-top: 4px solid var(--primary-500);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 2rem auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.errorText {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.optionsList {
+  list-style-type: disc;
+  padding-left: 2rem;
+  margin-top: 1rem;
+}

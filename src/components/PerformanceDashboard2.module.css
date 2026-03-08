@@ -1,0 +1,165 @@
+@import url('../theme.css');
+
+.dashboardContainer {
+  padding: 2rem 2.5rem;
+  background-color: var(--background-dark);
+  color: var(--text-light);
+}
+
+.title {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.chartCard {
+  background-color: var(--background-light);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.chartTitle {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.centered {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50vh;
+  font-size: 1.2rem;
+  color: var(--text-dark);
+}
+
+.detailsGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.aiInsights {
+    padding: 1rem;
+    background-color: var(--background-light);
+    border-radius: 0.5rem;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.aiInsights::-webkit-scrollbar {
+  width: 0.3rem;
+}
+.aiInsights::-webkit-scrollbar-thumb {
+  width: 0.5rem;
+  background-color: var(--info);
+  border-radius: 0.5rem;
+}
+
+.aiInsights h3 {
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+.aiInsights strong {
+    color: var(--performance-bold); /* A shade of purple */
+}
+
+.aiInsights li {
+    list-style-position: inside;
+}
+
+.closeButton {
+    background-color: var(--secondary-button-bg);
+    color: var(--secondary-button-text);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.closeButton:hover {
+    background-color: #264532;
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .dashboardContainer {
+    padding: 1rem;
+  }
+
+  .title {
+    font-size: 1.75rem;
+    line-height: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .chartCard {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .chartTitle {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .detailsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .aiInsights {
+    max-height: 250px; /* Adjust as needed for mobile */
+  }
+
+  .cardHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+.loaderContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px; /* Match height of chart */
+}
+
+/* Light Theme */
+[data-theme="light"] .dashboardContainer {
+  background-color: var(--background-light);
+  color: var(--text-light);
+}
+
+[data-theme="light"] .chartCard {
+  background-color: #ffffff;
+  border-color: var(--border-color-light);
+}
+
+[data-theme="light"] .title,
+[data-theme="light"] .chartTitle {
+  color: var(--text-light);
+}
+
+[data-theme="light"] .centered {
+  color: var(--text-dark);
+}
+
+[data-theme="light"] .aiInsights {
+    background-color: #f1f5f9;
+}

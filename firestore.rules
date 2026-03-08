@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow reading of subjects
+    match /subjects/{subject} {
+      allow read: if request.auth != null;
+    }
+
+    // JAMB questions are public, but should not be writable from the client
+    match /subjects/{subject}/questions/{questionId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
+    // Match any document in the 'users' collection
+    match /users/{userId}/{document=**} {
+      // Allow users to read and write their own documents
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Allow users to manage their own notes
+    match /notes/{noteId} {
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+      allow read, update, delete: if request.auth != null && request.auth.uid == resource.data.userId;
+    }
+
+    match /quizSessions/{sessionId} {
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+      allow read: if request.auth != null && request.auth.uid == resource.data.userId;
+    }
+
+    match /users/{userId}/studyGuides/{guideId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

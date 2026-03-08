@@ -1,0 +1,25 @@
+.spinner {
+    width: 2rem; /* w-8 */
+    height: 2rem; /* h-8 */
+    color: #9ca3af; /* text-gray-400 */
+    animation: spin 1s linear infinite; /* animate-spin */
+    fill: indigo;
+}
+
+/* .spinner[data-theme="dark"] {
+    color: #4b5563; 
+    fill: #4f46e5; 
+} */
+
+[data-theme="light"] .spinner {
+    color: #e5e7eb; /* light:text-gray-200 */
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
